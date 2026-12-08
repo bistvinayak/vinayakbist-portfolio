@@ -921,7 +921,7 @@ function allocationLimit(state2, target, concentration, tenor) {
 // strategy.mjs
 var strategySections = [
   ["The liquidity problem", "Profitable businesses can face short-term liquidity pressure when customer collections arrive after payroll and supplier payments. Other companies may hold cash above operating reserves. Those are distinct treasury needs. Cash above reserve alone does not establish capacity to lend."],
-  ["Why accounting is the starting point", "An ERP brings cash timing, receivables, payables and payroll obligations into one workflow. DualEntry\u2019s publicly described accounting capabilities motivate the concept. DualBridge uses those categories to explain a forecast gap, compare operational actions and model financing. Underwriting and consent require additional evidence and independent review."],
+  ["How the concept connects to DualEntry", 'DualEntry\u2019s stated ambition is to build the OS for finance. DualBridge explores how finance teams could act on the records their ERP already manages: spot cash pressure, compare ways to close a gap, and connect eligible businesses that need capital with businesses that have liquidity to spare. Finance teams and authorized partners would still make financing decisions. <a href="https://www.dualentry.com/careers">See DualEntry\u2019s stated mission</a>.'],
   ["Product and two-sided network", "Cash intelligence flags a reserve breach, shows the records driving it and helps the treasury team consider collections, supplier timing or simulated partner offers. A future opt-in network could match eligible demand to genuinely deployable surplus subject to tenor, concentration and liquidity controls. A matched transaction would preserve a shared agreement and separate accounting evidence for each party."],
   ["Market evidence", '<a href="https://www.fedsmallbusiness.org/2026-report-on-employer-firms">Federal Reserve Small Business Credit Survey: 2026 Report on Employer Firms</a> provides evidence for investigating small-business financing needs. <a href="https://stripe.com/capital">Stripe Capital</a> illustrates an existing embedded financing category. Marketplace adoption and economics remain hypotheses.'],
   ["ERP acquisition and expansion", "Acquire ERP customers with an integrated treasury value proposition. Activate cash intelligence after onboarding, then offer eligible financing or voluntary surplus participation. Repeat treasury workflows could improve retention and adoption across entities and teams. Buying the ERP carries no funding guarantee."],
@@ -1468,7 +1468,7 @@ var demoCTA = () => link("/app", "Explore interactive ERP demo", "primary");
 function landing(strategy = false) {
   const home = `<section class="hero home-hero">
     <div class="home-intro">
-      <div class="eyebrow">Working capital inside the ERP</div>
+      <div class="eyebrow">Introducing DualBridge</div>
       <h1>Payroll is due before your customers pay.</h1>
       <p>A business can have plenty of sales on paper and still run short of cash. DualBridge shows when that could happen, what\u2019s causing it, and what you can do before bills come due.</p>
       <div class="toolbar">${demoCTA()}<a href="#how-it-works">See how it works</a></div>
@@ -1488,6 +1488,13 @@ function landing(strategy = false) {
         <li><strong>Compare ways to close the gap</strong><p>Check whether customers could pay sooner or suppliers could give you more time. If borrowing makes sense, compare simulated partner offers and see how repayment affects future cash.</p></li>
         <li><strong>Track what happens next</strong><p>Review terms, record approvals, and follow a simulated loan through funding, repayment, and the accounting entries.</p></li>
       </ol>
+    </section>
+    <section class="strategy-feature" aria-labelledby="dualentry-fit-heading">
+      <div class="eyebrow">DualBridge\u2019s mission</div>
+      <h2 id="dualentry-fit-heading">From a system of record to a system of financial action</h2>
+      <p>DualBridge is a proposed AI-powered working capital network inside the ERP. Its mission is to make working capital more accessible and efficient by connecting businesses that need funding with eligible businesses that have cash to spare.</p>
+      <p>DualEntry\u2019s stated ambition is to build the OS for finance. While DualEntry automates how businesses record, manage, and understand their finances, DualBridge explores how teams could act on that information by spotting cash gaps, comparing options, and tracking the decision in the same workflow.</p>
+      <a href="https://www.dualentry.com/careers">Read DualEntry\u2019s stated mission</a>
     </section>
     <section class="strategy-feature" aria-labelledby="surplus-heading">
       <h2 id="surplus-heading">What if a company has cash to spare?</h2>

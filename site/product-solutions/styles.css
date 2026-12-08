@@ -306,6 +306,38 @@ h3 {
   display: block;
 }
 
+.solution-cards .case-card {
+  min-height: 0;
+  gap: 24px;
+}
+
+.solution-cards .company-visual {
+  height: 168px;
+}
+
+.dualbridge-visual {
+  background: linear-gradient(135deg, #e2f4eb, #f4faf6);
+}
+
+.dualbridge-mark {
+  display: grid;
+  gap: 4px;
+  width: 82%;
+  padding: 14px;
+  border: 1px solid #bfded2;
+  border-radius: 14px;
+  background: #f8fcfa;
+  text-align: center;
+  color: #103b33;
+}
+
+.dualbridge-mark span {
+  font-size: clamp(20px, 2.3vw, 32px);
+  font-weight: 800;
+}
+
+.dualbridge-mark small { font-size: 12px; }
+
 .company-panel {
   align-self: stretch;
 }
