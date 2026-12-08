@@ -1499,7 +1499,7 @@ function landing(strategy = false) {
     ${panel("First 60 days", `<p>A proposed discovery and sandbox plan. Any live pilot would need separate approval.</p><ol class="roadmap">
       ${roadmap.map(([days, body]) => `<li><strong>${days}</strong><p>${body}</p></li>`).join("")}</ol>`)}
     ${panel("Try the treasury workflows", demoCTA())}`;
-  return `<div class="landing"><header>${link("/", brand, "brand-lockup")}${strategy ? link("/", "Home") : '<a href="#product-strategy">Strategy</a>'}${demoCTA()}</header>
+  return `<div class="landing"><header>${link("/", brand, "brand-lockup")}${strategy ? link("/", "Home") : ""}${demoCTA()}</header>
     <main><p class="disclosure">${disclaimer}</p>${strategy ? `<section class="hero"><div class="eyebrow">Product strategy</div>
       <h1>Working capital inside the ERP</h1><p>How cash intelligence, partner financing and a future network could make an AI-native ERP more valuable across the customer lifecycle.</p>${demoCTA()}</section>${strategyContent}` : `${home}<section id="product-strategy" aria-labelledby="strategy-heading"><div class="page-head">
       <div class="eyebrow">Product strategy</div><h2 id="strategy-heading" class="strategy-heading">Working capital inside the ERP</h2>
