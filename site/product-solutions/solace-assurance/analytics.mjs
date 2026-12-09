@@ -1,4 +1,4 @@
-import {stages} from './fixtures.mjs';
+import {stages} from './fixtures.mjs?v=3678077adff8';
 export const rate=(n,d)=>d?100*n/d:null;
 export function funnel(events,{channel='All',cohort='All',after='',before='9999'}={}){
   const ordered=events.filter(item=>(channel==='All'||item.channel===channel)&&(cohort==='All'||item.cohort===cohort)&&item.time>=after&&item.time<before)

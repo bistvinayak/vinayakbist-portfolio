@@ -68,10 +68,10 @@ export const benchmarks=[
   ['Chapter · United States','Separately licensed plan assistance as a future precedent','https://askchapter.org/magazine/chapter-and-you/medicare-resources/medicare-plan-finder']
 ];
 export const roadmap=[
-  ['Days 1–10','Interview patients, caregivers and advocates. Review authorized aggregate data, classify complaint themes and establish a baseline.'],
-  ['Days 11–20','Test the evidence model, consent, copy and accessibility with approved participants using synthetic material. Define ownership and escalation.'],
-  ['Days 21–35','Build the claims evidence workflow, billing timeline, case tracker and synthetic event instrumentation. Test role boundaries and retry behavior.'],
-  ['Days 36–45','Benchmark draft handling and review time. Define quality gates and assess the privacy and security requirements of a future pilot.'],
-  ['Days 46–55','Run usability tests with synthetic records. A limited supervised pilot would require approvals and operational readiness.'],
-  ['Days 56–60','Review outcomes and guardrails, document a go/no-go decision, and prioritize the next phase. No insurance distribution or promised launch.']
+  ['Days 1–10 · Discovery','With approval, interview patients, caregivers and advocates. Use authorized funnel and complaint data to set starting values and check the three core problems.'],
+  ['Days 11–20 · Definition','Specify the billing, consent and follow-up workflows. Define permissions, event names and escalation ownership. Test accessible prototypes with synthetic material.'],
+  ['Days 21–35 · Build','Build the billing timeline, consent ledger and case tracker with synthetic instrumentation. Prototype claims education as a separately scoped acquisition experiment.'],
+  ['Days 36–45 · Quality','Test integration, review controls and evidence accuracy. Review privacy and security, and agree on the criteria for a pilot.'],
+  ['Days 46–55 · Experiment','Run usability tests with synthetic records. A supervised pilot proceeds only once the readiness checks and operational approvals are in place.'],
+  ['Days 56–60 · Decision','Compare results against the starting measures when enough data exists. Document risks and trade-offs, then decide whether to stop, revise or expand. Insurance distribution remains deferred.']
 ];

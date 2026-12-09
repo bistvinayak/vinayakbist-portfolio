@@ -67,6 +67,14 @@ main{min-width:0}
 #discovery summary{font-weight:650;cursor:pointer}
 #discovery [tabindex="-1"]{scroll-margin-top:12px}
 .print-only{display:none}
+.executive-summary{border-top:4px solid var(--forest)}
+.executive-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.executive-facts>div{display:grid;gap:4px;padding:12px;border-radius:8px;background:var(--sage)}
+.executive-facts span{font-size:.9rem;color:var(--muted)}
+.technical-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0;padding-left:24px}
+.technical-flow li{background:var(--sage);padding:8px;border-radius:8px}
+@media(max-width:760px){.executive-facts,.technical-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.executive-facts,.technical-flow{grid-template-columns:1fr}}
 .tool-hint{min-height:36px;min-width:36px;padding:0;border-radius:50%;background:var(--sage);font-size:.95rem;vertical-align:middle}
 .tool-hint:hover{background:var(--forest);color:white}
 .solution-context{border:1px solid var(--line);border-left:4px solid var(--forest);border-radius:10px;background:var(--sage);padding:12px 16px;margin:0 0 14px}
@@ -106,3 +114,14 @@ footer{padding:16px clamp(12px,4vw,40px);border-top:1px solid var(--line);color:
 @media(max-width:500px){.discovery-stats,.evidence-records{grid-template-columns:1fr}.theme-chart>div{grid-template-columns:minmax(0,1fr) 82px}.theme-chart meter{grid-column:1/-1;grid-row:2}}
 @media print{header,.sidenav,button,form,.skip,#feedback{display:none}.workgrid{display:block}.panel{break-inside:avoid}}
 @media print{#discovery .panel{break-inside:auto}.evidence-records article{break-inside:avoid}.print-only{display:block}#discovery-priority-results{display:none}.theme-chart meter{print-color-adjust:exact}}
+@media print{
+  .public .toolbar{display:none}
+  .public .panel{break-inside:auto}
+  .public h2,.public h3{break-after:avoid}
+  .public .table-box{overflow:visible}
+  .public table{table-layout:fixed;font-size:9pt}
+  .public td,.public th{white-space:normal;min-width:0;overflow-wrap:anywhere;padding:4px}
+  .public thead{display:table-header-group}
+  .public tr{break-inside:avoid}
+  #discovery a[href^="https://"]::after{content:" (" attr(href) ")";font-weight:400;font-size:8pt;overflow-wrap:anywhere}
+}

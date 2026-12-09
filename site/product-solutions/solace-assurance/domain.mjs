@@ -1,4 +1,4 @@
-import {now,patients,plans,policy,fixtures,eobs,caseCategories,owners,historical,decisionText} from './fixtures.mjs';
+import {now,patients,plans,policy,fixtures,eobs,caseCategories,owners,historical,decisionText} from './fixtures.mjs?v=3678077adff8';
 
 export const roles=['Patient','Advocate','Reviewer','Operations'];
 export const outcomes=['Overturned','Upheld','Partial','More information requested'];

@@ -1,13 +1,13 @@
-import {patients} from './fixtures.mjs';
-import {hydrate,mutate,roles,visible,sourceFor,extraction} from './domain.mjs';
-import {csv} from './analytics.mjs';
-import {escape,formatDate,link,panel,heading,note,select,check,form,click,showHint,hint} from './ui.mjs';
-import {claimsPage,claimDetail} from './claims.mjs';
-import {patientPage,coveragePage,billingPage,casesPage,advocatePage} from './patient.mjs';
-import {opsPage,qualityPage,auditPage,economicsPage,economicsDefaults,filteredEvents,eventSheet} from './operations.mjs';
-import {research,benchmarks,roadmap,painPoints} from './public.mjs';
-import {discoverySection,bindDiscovery,focusDiscovery} from './discovery.mjs';
-import {features,problems} from './discovery-data.mjs';
+import {patients} from './fixtures.mjs?v=3678077adff8';
+import {hydrate,mutate,roles,visible,sourceFor,extraction} from './domain.mjs?v=3678077adff8';
+import {csv} from './analytics.mjs?v=3678077adff8';
+import {escape,formatDate,link,panel,heading,note,select,check,form,click,showHint,hint} from './ui.mjs?v=3678077adff8';
+import {claimsPage,claimDetail} from './claims.mjs?v=3678077adff8';
+import {patientPage,coveragePage,billingPage,casesPage,advocatePage} from './patient.mjs?v=3678077adff8';
+import {opsPage,qualityPage,auditPage,economicsPage,economicsDefaults,filteredEvents,eventSheet} from './operations.mjs?v=3678077adff8';
+import {research,benchmarks,roadmap,painPoints} from './public.mjs?v=3678077adff8';
+import {discoverySection,bindDiscovery,focusDiscovery} from './discovery.mjs?v=3678077adff8';
+import {features,problems,records} from './discovery-data.mjs?v=3678077adff8';
 
 const disclaimer='Independent concept prototype by Vinayak Bist; not affiliated with Solace. Fictional data and simulated workflows. Not insurance or medical advice.';
 const key='solace-assurance-v1';
@@ -31,17 +31,37 @@ let economics={...economicsDefaults};
 
 const sourceList=items=>`<div class="grid three">${items.map(([title,text,url])=>`<article class="mini"><h3>${escape(title)}</h3>
   <p>${escape(text)}</p><a href="${url}">Source: ${escape(title)}</a></article>`).join('')}</div>`;
+const executiveSummary=()=>`<section class="panel executive-summary" aria-labelledby="executive-heading">
+  <div class="eyebrow">Executive summary</div><h2 id="executive-heading">Make advocacy easier to trust and follow</h2>
+  <p><strong>What I’d pilot first:</strong> Show patients what they may owe, what they’ve agreed to, and who owns the next step. Exploratory public feedback points to those three areas. Test free claims education separately as a way for people facing a denial to discover advocacy.</p>
+  <div class="executive-facts">
+    <div><strong>${records.length} feedback records</strong><span>${records.filter(item=>item.group==='issue').length} issue-focused and ${records.filter(item=>item.group==='positive').length} positive comparisons</span></div>
+    <div><strong>${problems.length} problem areas</strong><span>Ranked using analyst judgments</span></div>
+    <div><strong>${new Set(benchmarks.map(([title])=>title.split(' · ').at(1)).filter(Boolean)).size} benchmark countries</strong><span>Including the United States</span></div>
+    <div><strong>60-day proposed plan</strong><span>Validate, pilot if ready, then decide</span></div>
+  </div>
+  <div class="toolbar">${link('/demo/claims','Explore product demo','button')}<a href="#discovery">See customer evidence</a>
+    <a href="#discovery-business">Business case</a><a href="#discovery-plan">Execution plan</a></div>
+</section>`;
+const technicalDesign=()=>panel('Technical Product Design',`<details><summary>See the workflow, controls and measurements</summary>
+  <p><strong>In the demo:</strong> Cases, consent, evidence documents, tasks, drafts, reviews, outcomes and audit events are synthetic. Role controls simulate permissions; they do not authenticate users.</p>
+  <ol class="technical-flow" aria-label="Proposed production workflow"><li>Patient or caregiver starts a permissioned case</li><li>Advocate verifies source evidence</li><li>AI assists with a draft</li><li>A human reviewer approves the current version</li><li>Patient authorizes the action</li><li>Advocate verifies the outcome</li></ol>
+  <p>A case can progress from draft to review, approval, recorded submission and resolution. New evidence can reopen or escalate it. A material draft change invalidates the existing approval and authorization.</p>
+  <p><strong>Consent and reliability:</strong> Record the actor, scope, timestamp, revocation and linked action. Check permission at action time. Use idempotency keys, duplicate detection, retryable failures and an audit trail. Uncertain outputs go to human review.</p>
+  <p><strong>AI quality:</strong> On a labeled evaluation set, measure correct extractions per field, supported statements per statement reviewed, and reviewer corrections per draft. Track uncertain drafts escalated for review. These are proposed production measures.</p>
+  <p><strong>Instrumentation:</strong> Link <code>assessment_started</code>, <code>evidence_added</code>, <code>consent_confirmed</code>, <code>draft_reviewed</code>, <code>case_escalated</code> and <code>outcome_verified</code> to timestamped cases and cohorts. Deduplicate retries by event ID and attribute outcomes to the verified case. Keep document text out of analytics.</p>
+  <p>Production requires legal, privacy, security and operational review before handling real patient data or actions.</p></details>`);
 function publicPage(){
   return `<div class="public"><header><a class="wordmark" href="#/">Solace Assurance</a>${link('/demo/claims','Launch interactive demo','button')}</header>
     <main id="main" tabindex="-1"><p class="disclaimer">${disclaimer}</p>
     <section class="hero"><div><div class="eyebrow">Healthcare advocacy · Independent portfolio concept</div>
       <h1>From healthcare uncertainty to verified resolution.</h1>
       <p>A trust-first product concept exploring how Solace could turn patient advocacy into clearer insurance decisions, more transparent costs and responsible long-term growth.</p>
-      <p class="executive-decision">Start with billing clarity, appointment consent and accountable follow-up. Test claims education separately as a way to reach people who may benefit from advocacy.</p>
       <div class="toolbar">${link('/demo/claims','Launch interactive demo','button')}<a href="#discovery">Explore research</a></div></div>
       <aside class="hero-example"><div class="eyebrow">A fictional denial notice</div><h2>A document is missing. What happens next?</h2>
       <ol><li>Read the notice and its source.</li><li>Ask an advocate to verify the paperwork.</li><li>Review the packet, authorize it and track a simulated decision.</li></ol></aside>
     </section>
+    ${executiveSummary()}
     <div id="strategy" tabindex="-1">
     ${panel('Why start with advocacy?', '<p>Solace helps patients navigate healthcare with the support of human advocates. This concept preserves that relationship and makes administrative steps easier to see: who owns the issue, what a charge means, and what evidence supports the next action.</p>')}
     ${discoverySection()}
@@ -53,19 +73,21 @@ function publicPage(){
           ${link(item.route,item.cta)}</div>
       </article>`).join('')}</div>`)}
     ${panel('Further reading','<details><summary>Market research and original benchmark register</summary>'+sourceList(research)+sourceList(benchmarks)+'</details>')}
-    ${panel('Business opportunity',`<p>Offer free claims education to people with a concrete administrative need. Patients who want help can opt in to advocacy. Measure appropriate activation and verified resolution before considering additional services.</p>
+    <div id="discovery-business" tabindex="-1">${panel('Business opportunity',`<p>Offer free claims education to people with a concrete administrative need. Patients who want help can opt in to advocacy. Measure appropriate activation and verified resolution before considering additional services.</p>
       <ul><li><strong>Acquire</strong> through free claims explanation and track appropriate activation (<a href="#discovery-problem-PR04">PR04</a>).</li>
       <li><strong>Retain</strong> with cost clarity, permission and visible follow-up. Track billing disputes and responsiveness (<a href="#discovery-problem-PR01">PR01</a>, <a href="#discovery-problem-PR02">PR02</a>, <a href="#discovery-problem-PR03">PR03</a>).</li>
       <li><strong>Scale</strong> administrative work with supervised drafting. Measure verified reviewer time and unsupported statements (<a href="#discovery-problem-PR04">PR04</a>).</li>
       <li><strong>Expand</strong> through consented household and provider channels. Measure useful collaboration. Licensed partnerships remain gated (<a href="#discovery-problem-PR05">PR05</a>, <a href="#discovery-problem-PR06">PR06</a>).</li></ul>
-      <p>The simulator models adoption and operating costs separately from recovered staff time. It does not assume insurer commissions or reimbursement.</p><button class="button" type="button" data-click="open-economics">Open business simulator as Operations</button>`)}
+      <p>Track qualified starts per eligible visitor, appropriate activations per eligible start, and disputes per 100 active patients. Keep caregiver collaboration and licensed advisory separate. Evaluate informed decisions and patient outcomes before any future revenue test.</p>
+      <p>The simulator models assumptions, including adoption and operating costs, separately from hypothetical staff capacity. It excludes commissions, reimbursement and actual Solace economics.</p><button class="button" type="button" data-click="open-economics">Open business simulator as Operations</button>`)}</div>
     ${panel('What to build next',tableRoadmap())}
-    ${panel('First 60 days',`<ol class="roadmap">${roadmap.map(([days,text])=>`<li><strong>${days}</strong><p>${text}</p></li>`).join('')}</ol>`)}
-    ${panel('Measure verified resolution', '<p>North star: unique patients per month with a documented successful outcome. Track comprehension, time to first response, resolution time, appropriate activation and cost per verified resolution. Watch for unauthorized actions, incorrect coverage explanations, billing complaints and uneven completion by channel.</p><p>Test cost clarity, task ownership and assisted draft preparation against a baseline. Proposed pilot targets are 25% fewer billing complaints, 30% faster response, 40% less document handling time and 10% relative improvement in appropriate activation. Validate baselines and sample sizes first.</p>')}
+    ${technicalDesign()}
+    <div id="discovery-plan" tabindex="-1">${panel('First 60 days',`<p>Proposed plan. A supervised pilot requires readiness checks and approval.</p><ol class="roadmap">${roadmap.map(([days,text])=>`<li><strong>${days}</strong><p>${text}</p></li>`).join('')}</ol>`)}</div>
+    ${panel('Measure verified resolution', '<p>North star: count each patient once per calendar month when an advocate verifies at least one successful outcome against case evidence. Closing a case or recording an upheld denial does not qualify by itself. If a case reopens before reporting, remove it from the verified total until an advocate confirms a new outcome. A second case or repeat event still counts as one patient that month.</p><p>Directional hypotheses, all relative to a measured starting point: 25% fewer billing complaints per 100 active patients, 30% shorter median time to first response, 40% fewer median reviewer minutes per document case, and 10% higher appropriate activation per eligible start. Set the observation window and sample size first. Monitor unsupported coverage explanations, unauthorized actions, unresolved billing disputes and completion by communication channel.</p>')}
     ${panel('Methodology and limits','<p>The PRD’s research register separates surveys, company descriptions, self-reports and hypotheses. Public reviews cannot establish frequency or causality. Validate complaint themes through approved interviews and internal data before investing.</p><p>This prototype uses only seeded documents and deterministic simulated AI. There is no real patient intake, insurance advice, dispatch, enrollment or payment. Real rollout would require qualified review, verified sources, privacy and security approvals, partner agreements and an incident response process.</p>')}
     </div></main><footer><p>${disclaimer}</p><a href="/product-solutions/">Vinayak Bist · Product Solutions</a></footer></div>`;
 }
-const tableRoadmap=()=>`<div class="grid three"><article class="mini"><h3>P0 · Resolution</h3><p>Claims evidence, cost clarity, accountable follow-up, approvals, and quality measurement.</p></article>
+const tableRoadmap=()=>`<div class="grid three"><article class="mini"><h3>P0 · Core pilot and separate claims experiment</h3><p>Test cost clarity, appointment consent and accountable follow-up first. Evaluate claims education separately as a potential route into advocacy.</p></article>
 <article class="mini"><h3>P1 · Continuity</h3><p>Benefits intelligence, care memory, caregiver permissions and a scoped administrative assistant.</p></article>
 <article class="mini"><h3>P2 · Future research</h3><p>Separately governed, licensed plan support or distribution. No live recommendation or enrollment.</p></article></div>`;
 

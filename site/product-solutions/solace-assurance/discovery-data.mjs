@@ -16,7 +16,7 @@ export const sources=[
   ['S09','Solace scope of advocacy','https://solacesupport.zendesk.com/hc/en-us/articles/25140392772379-What-can-a-Solace-Advocate-do-and-not-do','Official workflow context','Public description; not a complete inventory of internal capabilities.'],
   ['S10','KFF claims denials and appeals','https://www.kff.org/patient-consumer-protections/claims-denials-and-appeals-in-aca-marketplace-plans-in-2024/','External market research','2024 HealthCare.gov plans; not evidence of Solace complaint prevalence.'],
   ['S11','KFF insurance experience survey','https://www.kff.org/affordable-care-act/kff-survey-of-consumer-experiences-with-health-insurance/','External market research','National survey context; not Solace-specific.']
-].map(([id,title,url,kind,limitation])=>({id,title,url,kind,limitation,retrievedAt:['S01','S02'].includes(id)?'Dec 9, 2026 (PRD snapshot)':null}));
+].map(([id,title,url,kind,limitation])=>({id,title,url,kind,limitation,retrievedAt:['S01','S02'].includes(id)?'Dec 9, 2026 (recorded, unverified)':null}));
 
 export const codebook={
   BILL:['Billing clarity','Concern about charges, pricing, insurance billing or responsibility. No actual debt inferred.'],

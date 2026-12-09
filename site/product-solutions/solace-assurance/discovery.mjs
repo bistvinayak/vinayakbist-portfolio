@@ -1,7 +1,7 @@
-import {escape,link,panel,select,table,tag,hint} from './ui.mjs';
-import {benchmarks,research} from './public.mjs';
+import {escape,link,panel,select,table,tag,hint} from './ui.mjs?v=3678077adff8';
+import {benchmarks,research} from './public.mjs?v=3678077adff8';
 import {sources,records,problems,queries,codebook,dimensions,features,alternatives,benchmarkMap,defaultWeights,
-  defaultFilters,filterRecords,themeCounts,rank,validateDiscovery} from './discovery-data.mjs';
+  defaultFilters,filterRecords,themeCounts,rank,validateDiscovery} from './discovery-data.mjs?v=3678077adff8';
 
 validateDiscovery();
 const src=id=>sources.find(item=>item.id===id);
@@ -104,7 +104,7 @@ const problemCard=item=>{
 };
 export const discoverySection=()=>`<section id="discovery" tabindex="-1" aria-labelledby="discovery-heading">
   <div class="heading"><div class="eyebrow">Customer discovery</div><h2 id="discovery-heading">What the feedback suggests and what it cannot tell us</h2></div>
-  ${panel('Research scope and methodology',`<p>Research cutoff: December 2026. The Discovery Update PRD records the following platform snapshot for December 9, 2026. The counts are reported historical figures, not live totals or a sampling frame.</p>
+  ${panel('Research scope and methodology',`<p>Research cutoff: December 2026. The addendum records December 9, 2026 for these platform figures. The source time zone and the difference from the December 8 PDF export could not be verified. Treat the date as recorded and unverified. These figures are historical platform totals, not the sample analyzed here.</p>
     <div class="discovery-stats"><div><h3>Public platform snapshot ${hint('Public platform snapshot')}</h3><p><strong>1,652 reviews · 4.6/5</strong> on ${external(src('S01').url,'Trustpilot')}.
     <strong>8 complaints in three years · 7 in twelve months</strong> on ${external(src('S02').url,'BBB')}. The periods overlap. The platforms are separate.</p></div>
     <div><h3>Curated records analyzed ${hint('Coded sample')}</h3><p><strong>${records.filter(item=>item.group==='issue').length} negative or mixed records</strong> and
@@ -112,9 +112,9 @@ export const discoverySection=()=>`<section id="discovery" tabindex="-1" aria-la
     ${external(src('S04').url,'Reddit discussions')}. ${records.length} distinct feedback records. Authorship is unverified.</p></div></div>
     <p>The addendum documents a targeted, issue-focused public search and manual multi-label coding. We included distinguishable customer or caregiver reports about Solace and excluded speculation, unrelated companies, duplicates, employee-only remarks and corporate replies as new records. Positive comparisons were set aside. Unknown dates stay unknown. Selected entries summarize only relevant parts of reports.</p>
     <p>Company guidance and KFF provide workflow and market context. They are not feedback records. There were no interviews, internal funnel measurements, representative sampling or measured product effects in this analysis.</p>
-    <details><summary>Search queries and what was logged</summary><p>The original collection query strings were not preserved in the addendum. The following exact public-search queries were run during this website update to check and rediscover sources. They did not expand the curated sample.</p>
+    <details open><summary>Search queries and what was logged</summary><p>The original collection query strings were not preserved in the addendum. The following exact queries were run to verify the existing sources during implementation of the discovery section. They did not expand the sample.</p>
       <ul>${queries.map(query=>'<li><code>'+escape(query)+'</code></li>').join('')}</ul></details>
-    <p><strong>Next validation:</strong> sample recent reviews systematically across platforms and ratings, document exclusions, deduplicate, use an independent second coder, reconcile disagreements and assess per-theme agreement if sample size permits. Compare with authorized internal data before prioritizing a real rollout.</p>`)}
+    <p><strong>Proposed follow-up study:</strong> target 100–150 accessible, deduplicated public records across platforms, ratings and time periods. Record exact queries, collection dates, exclusions and missing metadata. Have a second reviewer independently code a subset, then reconcile differences. Validate with approved interviews and authorized internal data before deciding whether to roll out.</p>`)}
   ${panel('Voice of the customer',`<p>These are paraphrases of public reports, not testimony verified by this project. The default view contains only the issue sample.</p>
     <form class="discovery-controls" data-discovery-filters>
       <div class="form-grid">

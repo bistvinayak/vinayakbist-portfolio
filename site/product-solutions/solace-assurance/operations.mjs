@@ -1,9 +1,9 @@
-import {analyticsEvents} from './domain.mjs';
-import {patientFor} from './domain.mjs';
-import {funnel,percentile,economics,rate} from './analytics.mjs';
-import {evaluations} from './evaluation.mjs';
-import {escape,money,formatDate,label,link,panel,heading,tag,empty,note,select,form,click,table,metrics,hint} from './ui.mjs';
-import {caseRows} from './patient.mjs';
+import {analyticsEvents} from './domain.mjs?v=3678077adff8';
+import {patientFor} from './domain.mjs?v=3678077adff8';
+import {funnel,percentile,economics,rate} from './analytics.mjs?v=3678077adff8';
+import {evaluations} from './evaluation.mjs?v=3678077adff8';
+import {escape,money,formatDate,label,link,panel,heading,tag,empty,note,select,form,click,table,metrics,hint} from './ui.mjs?v=3678077adff8';
+import {caseRows} from './patient.mjs?v=3678077adff8';
 
 const percent=value=>value===null?'N/A':value.toFixed(1)+'%';
 const duration=value=>value===null?'N/A':value.toFixed(1)+' hours';

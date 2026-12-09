@@ -1,6 +1,6 @@
-import {fixtures,policy} from './fixtures.mjs';
-import {extraction,sourceFor,visible,outcomes} from './domain.mjs';
-import {escape,formatDate,label,link,panel,heading,tag,note,empty,select,hidden,check,form,click,table,history,hint} from './ui.mjs';
+import {fixtures,policy} from './fixtures.mjs?v=3678077adff8';
+import {extraction,sourceFor,visible,outcomes} from './domain.mjs?v=3678077adff8';
+import {escape,formatDate,label,link,panel,heading,tag,note,empty,select,hidden,check,form,click,table,history,hint} from './ui.mjs?v=3678077adff8';
 
 const guide={
   draft:'Review the notice and identify the supporting record.',

@@ -1,6 +1,6 @@
-import {patients,plans,eobs,caseCategories,owners} from './fixtures.mjs';
-import {patientFor,explainCoverage,visible,eobValid,slots} from './domain.mjs';
-import {escape,money,formatDate,label,link,panel,heading,tag,note,empty,select,hidden,check,form,click,table,metrics,history,hint} from './ui.mjs';
+import {patients,plans,eobs,caseCategories,owners} from './fixtures.mjs?v=3678077adff8';
+import {patientFor,explainCoverage,visible,eobValid,slots} from './domain.mjs?v=3678077adff8';
+import {escape,money,formatDate,label,link,panel,heading,tag,note,empty,select,hidden,check,form,click,table,metrics,history,hint} from './ui.mjs?v=3678077adff8';
 
 export function patientPage(state){
   const patient=patientFor(state.patient);
